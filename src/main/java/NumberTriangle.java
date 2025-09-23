@@ -89,16 +89,18 @@ public class NumberTriangle {
      *
      */
     public int retrieve(String path) {
-        char currentMove = path.charAt(0);
-        if (!this.isLeaf()) {
+        if (path.length() == 0) {
+            return this.root;
+        }
+        else {
+            char currentMove = path.charAt(0);
             if (currentMove == 'l') {
-                this.left.retrieve(path.substring(1));
+                return this.left.retrieve(path.substring(1));
             }
             else {
-                this.right.retrieve(path.substring(1));
+                return this.right.retrieve(path.substring(1));
             }
         }
-        return this.root;
     }
 
     /** Read in the NumberTriangle structure from a file.
@@ -131,35 +133,46 @@ public class NumberTriangle {
             // remove when done; this line is included so running starter code prints the contents of the file
             System.out.println(line);
 
-            String[] lineParts = line.split(" ");
+            String[] linePartsStr = line.split(" ");
+            NumberTriangle[] lineParts = new NumberTriangle[linePartsStr.length];
+            for (int i = 0; i < linePartsStr.length; i++) {
+                lineParts[i] = new NumberTriangle(Integer.parseInt(linePartsStr[i]));
+            }
             if (lineParts.length == 1) {
-                top = new NumberTriangle(Integer.parseInt(lineParts[0]));
+                top = lineParts[0];
                 prevRow.add(top);
                 prevRowLength = 1;
 
             }
             else {
-                for (int i = 0; i < lineParts.length; i++) {
-                    int num =  Integer.parseInt(lineParts[i]);
-                    if (i == 0) {
-                        NumberTriangle temp = new NumberTriangle(num);
-                        temp.setRight(prevRow.get(i));
-                        prevRow.add(temp);
-                    }
-                    else if (i == lineParts.length - 1) {
-                        NumberTriangle temp = new NumberTriangle(num);
-                        temp.setLeft(prevRow.get(i - 1));
-                        prevRow.add(temp);
-                    }
-                    else {
-                        NumberTriangle temp = new NumberTriangle(num);
-                        temp.setLeft(prevRow.get(i - 1));
-                        temp.setRight(prevRow.get(i));
-                        prevRow.add(temp);
-                    }
-                }
                 for (int i = 0; i < prevRowLength; i++) {
-                    prevRow.remove(i);
+                    NumberTriangle left = lineParts[i];
+                    NumberTriangle right = lineParts[i + 1];
+                    prevRow.get(i).setLeft(left);
+                    prevRow.get(i).setRight(right);
+//                    prevRow.add(left);
+//                    int num = Integer.parseInt(lineParts[i]);
+//                    if (i == 0) {
+//                        NumberTriangle temp = new NumberTriangle(num);
+//                        temp.setRight(prevRow.get(i));
+//                        prevRow.add(temp);
+//                    }
+//                    else if (i == lineParts.length - 1) {
+//                        NumberTriangle temp = new NumberTriangle(num);
+//                        temp.setLeft(prevRow.get(i - 1));
+//                        prevRow.add(temp);
+//                    }
+//                    else {
+//                        NumberTriangle temp = new NumberTriangle(num);
+//                        temp.setLeft(prevRow.get(i - 1));
+//                        temp.setRight(prevRow.get(i));
+//                        prevRow.add(temp);
+//                    }
+                }
+//                prevRow.add(lineParts[lineParts.length - 1]);
+                prevRow.clear();
+                for (int i = 0; i < lineParts.length; i++) {
+                    prevRow.add(lineParts[i]);
                 }
                 prevRowLength = prevRow.size();
             }
