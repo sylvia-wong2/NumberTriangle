@@ -1,4 +1,5 @@
 import java.io.*;
+import java.util.ArrayList;
 
 /**
  * This is the provided NumberTriangle class to be used in this coding task.
@@ -109,8 +110,8 @@ public class NumberTriangle {
         InputStream inputStream = NumberTriangle.class.getClassLoader().getResourceAsStream(fname);
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
-
-        // TODO define any variables that you want to use to store things
+        ArrayList<NumberTriangle> prevRow = new ArrayList<>();
+        int prevRowLength = 0;
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
@@ -122,7 +123,38 @@ public class NumberTriangle {
             // remove when done; this line is included so running starter code prints the contents of the file
             System.out.println(line);
 
-            // TODO process the line
+            String[] lineParts = line.split(" ");
+            if (lineParts.length == 1) {
+                top = new NumberTriangle(Integer.parseInt(lineParts[0]));
+                prevRow.add(top);
+                prevRowLength = 1;
+
+            }
+            else {
+                for (int i = 0; i < lineParts.length; i++) {
+                    int num =  Integer.parseInt(lineParts[i]);
+                    if (i == 0) {
+                        NumberTriangle temp = new NumberTriangle(num);
+                        temp.setRight(prevRow.get(i));
+                        prevRow.add(temp);
+                    }
+                    else if (i == lineParts.length - 1) {
+                        NumberTriangle temp = new NumberTriangle(num);
+                        temp.setLeft(prevRow.get(i - 1));
+                        prevRow.add(temp);
+                    }
+                    else {
+                        NumberTriangle temp = new NumberTriangle(num);
+                        temp.setLeft(prevRow.get(i - 1));
+                        temp.setRight(prevRow.get(i));
+                        prevRow.add(temp);
+                    }
+                }
+                for (int i = 0; i < prevRowLength; i++) {
+                    prevRow.remove(i);
+                }
+                prevRowLength = prevRow.size();
+            }
 
             //read the next line
             line = br.readLine();
